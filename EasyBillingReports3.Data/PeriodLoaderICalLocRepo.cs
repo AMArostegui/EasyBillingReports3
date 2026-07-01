@@ -1,6 +1,6 @@
 ﻿using EasyBillingReports3.Data.Interfaces;
 using LibGit2Sharp;
-using System.Net;
+using System.Net.Http;
 using System.Web;
 
 namespace EasyBillingReports3.Data
@@ -13,12 +13,11 @@ namespace EasyBillingReports3.Data
         public PeriodLoaderICalLocRepo(ISettings settings)
         {            
             _settings = settings;
-            Load();
         }
 
         public List<Period> WorkPeriods => _workPeriods;
 
-        public void Load()
+        public async Task Load()
         {
             if (_workPeriods != null)
             {
@@ -27,8 +26,9 @@ namespace EasyBillingReports3.Data
 
             var urlDecoded = HttpUtility.UrlDecode(_settings.Url);
 
-            var client = new WebClient();            
-            using var ms = new MemoryStream(client.DownloadData(urlDecoded));
+            using var client = new HttpClient();
+            var data = await client.GetByteArrayAsync(urlDecoded);
+            using var ms = new MemoryStream(data);
             using var reader = new StreamReader(ms);
             var calendarTxt = reader.ReadToEnd();
 

@@ -15,9 +15,10 @@ namespace EasyBillingReports3.Web.Components.Fragments
         [Parameter]
         public int Year { get; set; }
 
-        protected override void OnInitialized()
+        protected override async Task OnInitializedAsync()
         {
-            base.OnInitialized();
+            await base.OnInitializedAsync();
+            await Wpl.Load();
             _workPeriods = Wpl.WorkPeriods;
         }
 

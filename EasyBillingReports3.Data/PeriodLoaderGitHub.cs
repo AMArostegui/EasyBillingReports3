@@ -11,12 +11,11 @@ namespace EasyBillingReports3.Data
         public PeriodLoaderGitHub(ISettings settings)
         {
             _settings = settings;
-            Load();
         }
 
         public List<Period> WorkPeriods => _workPeriods;
 
-        public void Load()
+        public async Task Load()
         {
             if (_workPeriods != null)
             {
@@ -32,8 +31,7 @@ namespace EasyBillingReports3.Data
                 var owner = settingsGitHub.Owner;
                 var repo = _settings.Repo;
 
-                // TODO: I know I should be awaiting, but time presses. To change in the future
-                var commits = client.Repository.Commit.GetAll(owner, repo).Result;
+                var commits = await client.Repository.Commit.GetAll(owner, repo);
 
                 _workPeriods = new List<Period>();
 

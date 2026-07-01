@@ -2,7 +2,7 @@
 {
     public interface IPeriodLoader
     {
-        void Load();
+        Task Load();
 
         List<Period> WorkPeriods { get; }
     }

@@ -15,10 +15,7 @@ namespace EasyBillingReports3.Web.Components.Fragments
             await base.OnInitializedAsync();
 
             _activities.Clear();
-            if (Wpl.WorkPeriods == null)
-            {
-                return;
-            }
+            await Wpl.Load();
 
             var period = Wpl.WorkPeriods.FirstOrDefault(x => x.Id == PeriodId);
             if (period == null)
