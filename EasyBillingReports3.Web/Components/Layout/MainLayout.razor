@@ -1,0 +1,51 @@
+﻿@page "/"
+@page "/{Year:int}/{Month:int}"
+@page "/{Year:int}/{Month:int}/{Period:guid}"
+
+@using EasyBillingReports3.Web.Components.Fragments
+@inject NavigationManager Navigator
+@inherits LayoutComponentBase
+
+<RadzenComponents @rendermode="InteractiveServer" />
+
+<div class="page">
+    <div class="top-row">
+        <ProjectSelection></ProjectSelection>
+    </div>
+
+    <div class="middle-row">
+        <div class="middle-row-left">
+            <WorkPeriods Month="@_month" Year="@_year"></WorkPeriods>
+        </div>
+        <div class="middle-row-right">
+            <ActivitiesOfPeriod PeriodId="@_periodId"></ActivitiesOfPeriod>
+        </div>       
+    </div>
+
+    <div class="bottom-row">
+        <BillingTotals Month="@_month" Year="@_year"></BillingTotals>
+    </div>
+</div>
+
+@code
+{
+    [Parameter]
+    public int Year { get; set; }
+    [Parameter]
+    public int Month { get; set; }
+    [Parameter]
+    public int Period { get; set; }
+
+    private int _year;
+    private int _month;
+    private Guid _periodId;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        var dt = Utils.ParseUrl(Navigator.Uri, out _periodId);
+        _year = dt.Year;
+        _month = dt.Month;
+    }
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Radzen.Blazor" Version="5.2.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EasyBillingReports3.BusinessLogic\EasyBillingReports3.BusinessLogic.csproj" />
+    <ProjectReference Include="..\EasyBillingReports3.Data\EasyBillingReports3.Data.csproj" />
+  </ItemGroup>
+</Project>

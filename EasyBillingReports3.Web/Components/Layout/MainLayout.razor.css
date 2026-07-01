@@ -1,0 +1,32 @@
+﻿.page {
+    /*background-color: aqua;*/
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.top-row {
+    /*background-color: yellow;*/
+    height: 60px;
+}
+
+.middle-row {
+    background-color: red;
+    height: calc(100vh - 110px);
+    display: flex;
+}
+
+.middle-row-left {
+    background-color: deepskyblue;
+    width: 60vw;
+}
+
+.middle-row-right {
+    background-color: white;
+    width: 40vw;
+}
+
+.bottom-row {
+    background-color: lightgray;
+    height: 50px;    
+}

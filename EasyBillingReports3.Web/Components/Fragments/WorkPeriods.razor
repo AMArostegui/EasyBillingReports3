@@ -1,0 +1,28 @@
+﻿@rendermode InteractiveServer
+@using EasyBillingReports3.Data
+@inject IPeriodLoader Wpl
+@inject NavigationManager Navigation
+
+@*  
+    TODO: handle native scheduler controls is getting hard
+    I'd rather hide and use my own. Using centralized styles would be better, though
+*@
+
+<style>
+     .rz-scheduler-nav-views {
+        display: none;
+    }
+
+    .rz-scheduler-nav-prev-next {
+        display: none;
+    } 
+</style>
+
+<RadzenScheduler @ref=@_scheduler style="height: calc(100vh - 110px);"
+    TItem="Period" Data=@_workPeriods StartProperty="Start" EndProperty="End"
+    TextProperty="Text" SelectedIndex="2"
+    AppointmentSelect=@OnAppointmentSelect>
+    <RadzenDayView />
+    <RadzenWeekView />
+    <RadzenMonthView />
+</RadzenScheduler>
